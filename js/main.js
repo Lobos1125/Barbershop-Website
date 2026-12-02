@@ -9,7 +9,26 @@ const mobileMenu = document.getElementById("mobileMenu");
 const ctaBtn = document.getElementById("ctaBtn");
 const callBtn = document.getElementById("callBtn");
 const phoneLink = document.getElementById("phoneLink");
-const heading = document.getElemenetById("heroHeading");
+const heading = document.getElementById("heroHeading");
+const featureGrid = document.getElementById("featureGrid");
+// -- Services Data (Array of objects ) ---
+const services = [
+  {
+    title: "Classic Haircut",
+    text: "Timeless cuts with modern precision tailored to your style.",
+    image: "assets/images/feature-1.jpg",
+  },
+  {
+    title: "Beard Trim",
+    text: "Shape and line-up your beard for a clean, sharp finish.",
+    image: "assets/images/feature-2.jpg",
+  },
+  {
+    title: "Straight Razor Shave",
+    text: "Hot towel treatment with a smooth traditional shave.",
+    image: "assets/images/feature-3.jpg",
+  }
+];
 // ---- Helpers / Functions ---------
 // update footer year automatically
 const setCurrentYear = () => {
@@ -21,7 +40,7 @@ let isMenuOpen = false;
 const toggleMobileMenu = () => {
 if (!mobileMenu) return;
 if (isMenuOpen === false) {
-mobileMenu.classlist.add("is-open");
+mobileMenu.classList.add("is-open");
 isMenuOpen = true;
 } else {
 mobileMenu.classList.remove("is-open");
@@ -75,3 +94,19 @@ updateHeadingText("Call feature coming next!");
 }
 });
 }
+// -- Render Features using forEach ---
+const renderFeatures = () => {
+if (!featureGrid) return; // if the featureGrid doesnt exist do none of the code below
+services.forEach(service => {
+    const card = document.createElement("article"); // created an article tag and stored it in the variable card
+    card.classList.add("feature-card"); // add the class feature-card to the article element we created above
+    card.innerHTML = `
+        <img src="${service.image}" alt="${service.title}" class="feature-img" 
+        />
+        <h3 class="feature-title">${service.title}</h3>
+        <p class="feature-text">${service.text}</p>
+        `; // used template literals to structure how we want the elements inside the article to be
+        featureGrid.appendChild(card); // adding the article tag with the: img, h3 and p tags inside, into the featureGrid
+});
+};
+renderFeatures();
