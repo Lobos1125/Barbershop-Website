@@ -94,19 +94,38 @@ updateHeadingText("Call feature coming next!");
 }
 });
 }
-// -- Render Features using forEach ---
-const renderFeatures = () => {
-if (!featureGrid) return; // if the featureGrid doesnt exist do none of the code below
-services.forEach(service => {
-    const card = document.createElement("article"); // created an article tag and stored it in the variable card
-    card.classList.add("feature-card"); // add the class feature-card to the article element we created above
-    card.innerHTML = `
-        <img src="${service.image}" alt="${service.title}" class="feature-img" 
-        />
-        <h3 class="feature-title">${service.title}</h3>
-        <p class="feature-text">${service.text}</p>
-        `; // used template literals to structure how we want the elements inside the article to be
-        featureGrid.appendChild(card); // adding the article tag with the: img, h3 and p tags inside, into the featureGrid
-});
+// // -- Render Features using forEach ---
+// const renderFeatures = () => {
+// if (!featureGrid) return; // if the featureGrid doesnt exist do none of the code below
+// services.forEach(service => {
+//     const card = document.createElement("article"); // created an article tag and stored it in the variable card
+//     card.classList.add("feature-card"); // add the class feature-card to the article element we created above
+//     card.innerHTML = `
+//         <img src="${service.image}" alt="${service.title}" class="feature-img" 
+//         />
+//         <h3 class="feature-title">${service.title}</h3>
+//         <p class="feature-text">${service.text}</p>
+//         `; // used template literals to structure how we want the elements inside the article to be
+//         featureGrid.appendChild(card); // adding the article tag with the: img, h3 and p tags inside, into the featureGrid
+// });
+// };
+// renderFeatures();
+
+// --- Rendert Feature using Map ---
+const renderFeaturesMap = () => {
+  const cardsHTML = services.map(service => {
+    return `
+    <article class="feature-card">
+    <img src="${service.image}" alt="${service.title}" class="feature-img" />
+    <h3 class="feature-title">${service.title}</h3>
+    <p class="feature-text">${service.text}</p>
+    </article>
+    `;
+  }).join("");
+  featureGrid.innerHTML = cardsHTML;
 };
-renderFeatures();
+renderFeaturesMap();
+// renderFeatures();
+// window.addEventListener("scroll", handleHeaderOnScroll);
+// run once on page lead in case user refreshes mid-scroll
+// handleHeaderOnScroll();
